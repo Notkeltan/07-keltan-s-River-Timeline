@@ -53,31 +53,11 @@ Cards are **collapsible/expandable** inline and clicking opens the note in a new
 
 ## 🚀 Installation
 
-### From Community Plugins
-1. Open Obsidian Settings → Community Plugins
-2. Search for "River Timeline"
-3. Click Install, then Enable
-
 ### Manual Installation
 1. Download the latest release from GitHub
 2. Extract the zip file to your vault's `.obsidian/plugins/` folder
 3. Reload Obsidian
 4. Enable "River Timeline" in Settings → Community Plugins
-
-### Build from Source
-```bash
-# Clone the repository
-git clone https://github.com/keltan/river-timeline
-
-# Navigate to plugin folder
-cd river-timeline
-
-# Install dependencies
-npm install
-
-# Build the plugin
-npm run build
-```
 
 ## 📖 Usage
 
@@ -187,3 +167,4 @@ MIT License - see LICENSE file for details.
 ---
 
 Made with 🌊 by keltan
+
