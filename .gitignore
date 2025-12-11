@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output (optional - some repos include main.js for convenience)
+# main.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.sublime-*
+.vscode/
+.cursor/
+
+# Obsidian plugin user data
+data.json
+
+# Logs
+*.log
+npm-debug.log*

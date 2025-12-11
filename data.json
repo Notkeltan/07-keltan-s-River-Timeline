@@ -1,0 +1,28 @@
+{
+  "clusteringMethod": "tags",
+  "viewMode": "flow",
+  "animationSpeed": "medium",
+  "flowSpeed": "gentle",
+  "cardSize": "normal",
+  "showParchmentTexture": true,
+  "previewLength": 50,
+  "includeCanvasInFlow": false,
+  "displayFields": [
+    "description",
+    "summary",
+    "url"
+  ],
+  "useCustomColors": false,
+  "tagColors": {},
+  "folderColors": {},
+  "tagEmojis": {},
+  "folderEmojis": {},
+  "reviewedFrontmatterKey": "reviewed",
+  "readingListNotePath": "Reading List.md",
+  "archiveFolderPath": "Archive",
+  "maxNotesToLoad": 500,
+  "enableSmoothScrolling": true,
+  "savePositionsToFrontmatter": false,
+  "ambienceEnabled": true,
+  "ambienceVolume": 50
+}

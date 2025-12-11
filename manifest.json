@@ -1,0 +1,10 @@
+{
+    "id": "07-keltan's-River-Timelines",
+    "name": "07 keltan's River Timelines",
+    "version": "1.0.0",
+    "minAppVersion": "1.0.0",
+    "description": "A flowing, visual interface for reviewing and organizing notes. Notes flow down the screen as topic streams, with drag-and-drop organization, connection drawing, and weekly review features.",
+    "author": "keltan",
+    "authorUrl": "https://github.com/keltan",
+    "isDesktopOnly": false
+}

@@ -1,0 +1,1368 @@
+/* ============================================
+   River Timeline - Obsidian Plugin Styles
+   A flowing, organic visual interface
+   ============================================ */
+
+/* ===== CSS Variables ===== */
+.river-timeline-container {
+    --river-bg-primary: var(--background-primary);
+    --river-bg-secondary: var(--background-secondary);
+    --river-bg-tertiary: var(--background-modifier-border);
+    --river-text-primary: var(--text-normal);
+    --river-text-secondary: var(--text-muted);
+    --river-text-faint: var(--text-faint);
+    --river-accent: var(--interactive-accent);
+    --river-accent-hover: var(--interactive-accent-hover);
+    --river-border: var(--background-modifier-border);
+    
+    /* River-specific colors */
+    --river-wave-opacity: 0.08;
+    --river-flow-color: rgba(74, 144, 164, 0.15);
+    --river-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --river-shadow-lifted: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --river-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+    
+    /* Animation timing */
+    --river-transition-fast: 150ms;
+    --river-transition-medium: 300ms;
+    --river-transition-slow: 500ms;
+    --river-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --river-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ===== Main Container ===== */
+.river-timeline-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--river-bg-primary);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Parchment texture overlay */
+.river-parchment-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: 
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    mix-blend-mode: multiply;
+    z-index: 0;
+}
+
+/* ===== Command Bar ===== */
+.river-command-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: var(--river-bg-secondary);
+    border-bottom: 1px solid var(--river-border);
+    gap: 16px;
+    flex-wrap: wrap;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.river-command-left,
+.river-command-center,
+.river-command-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.river-command-center {
+    flex: 1;
+    justify-content: center;
+}
+
+/* Search input */
+.river-search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.river-search-icon {
+    position: absolute;
+    left: 10px;
+    color: var(--river-text-faint);
+    pointer-events: none;
+}
+
+.river-search-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.river-search-input {
+    padding: 8px 12px 8px 36px;
+    border: 1px solid var(--river-border);
+    border-radius: 20px;
+    background: var(--river-bg-primary);
+    color: var(--river-text-primary);
+    font-size: 13px;
+    width: 200px;
+    transition: all var(--river-transition-fast) var(--river-ease-smooth);
+}
+
+.river-search-input:focus {
+    outline: none;
+    border-color: var(--river-accent);
+    box-shadow: 0 0 0 3px rgba(var(--interactive-accent-rgb), 0.1);
+    width: 260px;
+}
+
+.river-search-input::placeholder {
+    color: var(--river-text-faint);
+}
+
+/* Filter and action buttons */
+.river-filter-btn,
+.river-week-btn,
+.river-review-btn,
+.river-ambience-btn,
+.river-cluster-btn,
+.river-connect-btn,
+.river-refresh-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--river-border);
+    border-radius: 16px;
+    background: var(--river-bg-primary);
+    color: var(--river-text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all var(--river-transition-fast) var(--river-ease-smooth);
+    white-space: nowrap;
+}
+
+.river-filter-btn:hover,
+.river-week-btn:hover,
+.river-review-btn:hover,
+.river-ambience-btn:hover,
+.river-cluster-btn:hover,
+.river-connect-btn:hover,
+.river-refresh-btn:hover {
+    background: var(--river-bg-secondary);
+    border-color: var(--river-accent);
+    color: var(--river-text-primary);
+}
+
+.river-week-btn.active,
+.river-review-btn.active,
+.river-ambience-btn.active,
+.river-connect-btn.active {
+    background: var(--river-accent);
+    border-color: var(--river-accent);
+    color: white;
+}
+
+/* Ambience button special styling */
+.river-ambience-btn.active {
+    background: linear-gradient(135deg, #4A90A4 0%, #2A6A7E 100%);
+    border-color: #4A90A4;
+    box-shadow: 0 2px 8px rgba(74, 144, 164, 0.3);
+}
+
+.river-refresh-btn {
+    padding: 6px 10px;
+    border-radius: 50%;
+}
+
+.river-note-count {
+    color: var(--river-text-faint);
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--river-bg-tertiary);
+    border-radius: 10px;
+}
+
+/* ===== Canvas Container ===== */
+.river-canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: auto;
+    scroll-behavior: smooth;
+}
+
+.river-canvas {
+    position: relative;
+    min-height: 100%;
+    min-width: 100%;
+    padding: 20px;
+    padding-bottom: 100px;
+}
+
+/* SVG connections layer */
+.river-connections-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.river-connection {
+    pointer-events: stroke;
+    cursor: pointer;
+    transition: stroke-width var(--river-transition-fast);
+}
+
+.river-connection:hover {
+    stroke-width: 4px;
+}
+
+.river-temp-connection {
+    pointer-events: none;
+    animation: river-pulse 1s infinite;
+}
+
+@keyframes river-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== Stream Backgrounds ===== */
+.river-stream-background {
+    position: absolute;
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--stream-color) 8%, transparent) 0%,
+        color-mix(in srgb, var(--stream-color) 4%, transparent) 50%,
+        color-mix(in srgb, var(--stream-color) 8%, transparent) 100%
+    );
+    border-radius: 20px;
+    z-index: 1;
+    pointer-events: none;
+    transition: all var(--river-transition-medium) var(--river-ease-smooth);
+}
+
+/* Wave pattern overlay */
+.river-stream-background::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: 
+        repeating-linear-gradient(
+            180deg,
+            transparent,
+            transparent 40px,
+            color-mix(in srgb, var(--stream-color) 5%, transparent) 40px,
+            color-mix(in srgb, var(--stream-color) 5%, transparent) 42px
+        );
+    opacity: 0.5;
+    animation: river-flow 8s linear infinite;
+}
+
+@keyframes river-flow {
+    0% { background-position-y: 0; }
+    100% { background-position-y: 84px; }
+}
+
+/* Side flow lines */
+.river-stream-background::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50px;
+    bottom: 20px;
+    width: 3px;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--stream-color) 10%,
+        var(--stream-color) 90%,
+        transparent 100%
+    );
+    border-radius: 2px;
+    opacity: 0.4;
+}
+
+.river-stream-header {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--river-bg-primary);
+    border-radius: 12px;
+    box-shadow: var(--river-shadow-soft);
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.river-stream-emoji {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.river-stream-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--river-text-primary);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.river-stream-count {
+    font-size: 11px;
+    color: var(--river-text-faint);
+    background: var(--river-bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* ===== Note Cards ===== */
+.river-note-card {
+    position: absolute;
+    background: var(--river-bg-primary);
+    border: 1px solid var(--river-border);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: var(--river-shadow-card);
+    transition: all var(--river-transition-medium) var(--river-ease-smooth);
+    overflow: hidden;
+}
+
+/* Accent border */
+.river-note-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--card-accent, var(--river-accent));
+    border-radius: 16px 0 0 16px;
+    transition: width var(--river-transition-fast);
+}
+
+.river-note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--river-shadow-lifted);
+    border-color: var(--card-accent, var(--river-accent));
+}
+
+.river-note-card:hover::before {
+    width: 6px;
+}
+
+.river-note-card.selected {
+    border-color: var(--river-accent);
+    box-shadow: 0 0 0 3px rgba(var(--interactive-accent-rgb), 0.2), var(--river-shadow-lifted);
+}
+
+.river-note-card.dragging {
+    opacity: 0.8;
+    transform: scale(1.02) rotate(1deg);
+    box-shadow: var(--river-shadow-lifted);
+    z-index: 1000;
+}
+
+.river-note-card.expanded {
+    min-height: auto;
+}
+
+/* Connection mode cursor */
+.river-canvas.connection-mode .river-note-card {
+    cursor: crosshair;
+}
+
+/* Card header */
+.river-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.river-card-icon {
+    font-size: 20px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.river-card-title {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--river-text-primary);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.river-card-expand {
+    color: var(--river-text-faint);
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    transition: all var(--river-transition-fast);
+    flex-shrink: 0;
+}
+
+.river-card-expand:hover {
+    color: var(--river-text-primary);
+    background: var(--river-bg-secondary);
+}
+
+.river-card-expand svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Card content */
+.river-card-content {
+    margin-bottom: 10px;
+}
+
+.river-card-preview {
+    font-size: 12px;
+    color: var(--river-text-secondary);
+    line-height: 1.5;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+.river-note-card.expanded .river-card-preview {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+}
+
+/* URL type cards */
+.river-card-url-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--river-bg-secondary);
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+.river-url-icon {
+    font-size: 12px;
+}
+
+.river-url-domain {
+    font-size: 11px;
+    color: var(--river-accent);
+    font-weight: 500;
+}
+
+.river-card-summary {
+    font-size: 12px;
+    color: var(--river-text-secondary);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* Image type cards */
+.river-card-thumbnail {
+    width: 100%;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    background: var(--river-bg-secondary);
+}
+
+.river-card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Canvas type cards */
+.river-card-canvas-preview {
+    margin-bottom: 8px;
+}
+
+.river-canvas-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Canvas label - minimal indicator for canvas files */
+.river-canvas-label {
+    display: block;
+    font-size: 11px;
+    color: var(--river-text-faint);
+    font-style: italic;
+}
+
+/* Tags */
+.river-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.river-card-tag {
+    font-size: 10px;
+    color: var(--river-text-secondary);
+    background: var(--river-bg-secondary);
+    padding: 2px 8px;
+    border-radius: 10px;
+    transition: all var(--river-transition-fast);
+}
+
+.river-card-tag:hover {
+    background: var(--river-bg-tertiary);
+    color: var(--river-text-primary);
+}
+
+.river-card-tag-more {
+    font-size: 10px;
+    color: var(--river-text-faint);
+    padding: 2px 6px;
+}
+
+/* Card footer */
+.river-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    border-top: 1px solid var(--river-border);
+    margin-top: auto;
+}
+
+.river-card-date {
+    font-size: 11px;
+    color: var(--river-text-faint);
+}
+
+.river-card-starred {
+    font-size: 14px;
+}
+
+/* Review mode actions */
+.river-card-actions {
+    display: flex;
+    gap: 4px;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--river-bg-primary);
+    padding: 4px;
+    border-radius: 12px;
+    box-shadow: var(--river-shadow-soft);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all var(--river-transition-fast) var(--river-ease-smooth);
+}
+
+.river-note-card:hover .river-card-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.river-action-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--river-text-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--river-transition-fast);
+}
+
+.river-action-btn:hover {
+    background: var(--river-bg-secondary);
+    color: var(--river-text-primary);
+}
+
+.river-action-btn.active {
+    background: var(--river-accent);
+    color: white;
+}
+
+.river-action-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ===== Clusters ===== */
+.river-cluster {
+    position: absolute;
+    background: color-mix(in srgb, var(--cluster-color, #4A90A4) 10%, transparent);
+    border: 2px dashed var(--cluster-color, #4A90A4);
+    border-radius: 20px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.river-cluster-label {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--river-bg-primary);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cluster-color, #4A90A4);
+    box-shadow: var(--river-shadow-soft);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.river-cluster-label-input {
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cluster-color, #4A90A4);
+    outline: none;
+    width: 100px;
+}
+
+/* ===== Scrollbar ===== */
+.river-canvas-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.river-canvas-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.river-canvas-container::-webkit-scrollbar-thumb {
+    background: var(--river-border);
+    border-radius: 5px;
+    border: 2px solid var(--river-bg-primary);
+}
+
+.river-canvas-container::-webkit-scrollbar-thumb:hover {
+    background: var(--river-text-faint);
+}
+
+/* ===== Settings Page ===== */
+.river-settings-colors,
+.river-settings-emojis {
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--river-bg-secondary);
+    border-radius: 12px;
+}
+
+.river-settings-colors h3,
+.river-settings-emojis h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--river-text-secondary);
+}
+
+.river-settings-about {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--river-bg-secondary);
+    border-radius: 12px;
+}
+
+.river-settings-about p {
+    margin: 8px 0;
+    color: var(--river-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.river-settings-about ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.river-settings-about li {
+    margin: 4px 0;
+    color: var(--river-text-secondary);
+    font-size: 13px;
+}
+
+/* ===== Animations ===== */
+@keyframes river-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.river-note-card {
+    animation: river-card-enter var(--river-transition-medium) var(--river-ease-smooth);
+}
+
+/* Staggered animation for cards */
+.river-note-card:nth-child(1) { animation-delay: 0ms; }
+.river-note-card:nth-child(2) { animation-delay: 30ms; }
+.river-note-card:nth-child(3) { animation-delay: 60ms; }
+.river-note-card:nth-child(4) { animation-delay: 90ms; }
+.river-note-card:nth-child(5) { animation-delay: 120ms; }
+.river-note-card:nth-child(6) { animation-delay: 150ms; }
+.river-note-card:nth-child(7) { animation-delay: 180ms; }
+.river-note-card:nth-child(8) { animation-delay: 210ms; }
+.river-note-card:nth-child(9) { animation-delay: 240ms; }
+.river-note-card:nth-child(10) { animation-delay: 270ms; }
+
+/* Stream entrance animation */
+@keyframes river-stream-enter {
+    from {
+        opacity: 0;
+        transform: scaleY(0.8);
+        transform-origin: top;
+    }
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+.river-stream-background {
+    animation: river-stream-enter var(--river-transition-slow) var(--river-ease-smooth);
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 800px) {
+    .river-command-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .river-command-left,
+    .river-command-center,
+    .river-command-right {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .river-search-input {
+        width: 100%;
+    }
+    
+    .river-search-input:focus {
+        width: 100%;
+    }
+}
+
+/* ===== Dark Mode Adjustments ===== */
+.theme-dark .river-timeline-container {
+    --river-wave-opacity: 0.12;
+    --river-shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --river-shadow-lifted: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --river-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.theme-dark .river-parchment-texture::before {
+    opacity: 0.02;
+    mix-blend-mode: overlay;
+}
+
+.theme-dark .river-note-card {
+    background: var(--background-secondary);
+}
+
+.theme-dark .river-stream-background {
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--stream-color) 12%, transparent) 0%,
+        color-mix(in srgb, var(--stream-color) 6%, transparent) 50%,
+        color-mix(in srgb, var(--stream-color) 12%, transparent) 100%
+    );
+}
+
+/* ===== Print Styles ===== */
+@media print {
+    .river-command-bar {
+        display: none;
+    }
+    
+    .river-note-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .river-stream-background {
+        background: none;
+        border: 1px dashed #ccc;
+    }
+}
+
+/* ===== Linear Stream Mode (True Single Timeline) ===== */
+.river-canvas.linear-stream-mode {
+    display: flex;
+    justify-content: center;
+}
+
+.river-linear-stream-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Central line */
+.river-linear-line {
+    position: absolute;
+    left: 40px; /* Offset to allow date markers on the line or to the side */
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--river-border);
+    z-index: 0;
+}
+
+/* Date separators (Month/Year) */
+.river-linear-date-separator {
+    position: relative;
+    align-self: flex-start;
+    margin-left: 10px; /* Align with line */
+    background: var(--river-bg-secondary);
+    border: 1px solid var(--river-border);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--river-text-secondary);
+    z-index: 1;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.river-linear-item {
+    position: relative;
+    margin-left: 60px; /* Space for line and markers */
+    width: 100%;
+}
+
+/* Dot on the line */
+.river-linear-item::before {
+    content: '';
+    position: absolute;
+    left: -24px; /* -(60px - 40px) + adjustment */
+    top: 24px;
+    width: 10px;
+    height: 10px;
+    background: var(--river-bg-primary);
+    border: 2px solid var(--river-accent);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Connection line from dot to card */
+.river-linear-item::after {
+    content: '';
+    position: absolute;
+    left: -19px;
+    top: 29px;
+    width: 19px;
+    height: 1px;
+    background: var(--river-border);
+    z-index: 0;
+}
+
+.river-note-card.linear-stream-card {
+    position: relative;
+    width: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
+}
+
+/* Hover effect for linear items */
+.river-linear-item:hover::before {
+    background: var(--river-accent);
+    transform: scale(1.2);
+}
+
+.river-linear-item:hover::after {
+    background: var(--river-accent);
+}
+
+/* ===== Single Stream Mode ===== */
+.river-canvas.single-stream-mode {
+    display: flex;
+    justify-content: center;
+}
+
+.river-single-stream-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* Increased slightly for grid */
+    padding: 20px 40px 20px 60px;
+}
+
+.river-timeline-line {
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0; /* Stretch to bottom */
+    width: 4px;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--river-accent) 5%,
+        var(--river-accent) 95%,
+        transparent 100%
+    );
+    border-radius: 2px;
+    opacity: 0.3;
+}
+
+.river-date-group {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.river-date-marker {
+    position: relative; /* Changed from absolute */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 5;
+    margin-bottom: 16px;
+    margin-left: -30px; /* Align with line */
+}
+
+.river-date-marker-dot {
+    width: 16px;
+    height: 16px;
+    background: var(--river-accent);
+    border: 3px solid var(--river-bg-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--river-accent) 30%, transparent);
+    /* Removed margin-left: 19px as we handle position with parent */
+    flex-shrink: 0;
+}
+
+.river-date-marker-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--river-text-secondary);
+    background: var(--river-bg-secondary);
+    padding: 4px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.river-cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.river-canvas.single-stream-mode .river-note-card.single-stream-card {
+    position: relative;
+    width: auto !important; /* Allow flex sizing */
+    left: 0 !important;
+    margin-bottom: 0; /* Gap handled by grid */
+    flex: 1 1 300px; /* Flexible width with min-basis */
+    max-width: 100%;
+}
+
+.river-timeline-gap {
+    position: relative;
+    width: 4px;
+    margin-left: -30px; /* Align with line */
+    left: 30px;
+    margin-bottom: 16px;
+    margin-top: -8px;
+    background: var(--river-bg-primary); /* Cover the solid line */
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.river-timeline-gap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: repeating-linear-gradient(
+        180deg,
+        var(--river-border),
+        var(--river-border) 4px,
+        transparent 4px,
+        transparent 8px
+    );
+    opacity: 0.5;
+}
+
+.river-gap-label {
+    margin-left: 40px;
+    white-space: nowrap;
+    font-size: 11px;
+    color: var(--river-text-faint);
+    background: var(--river-bg-tertiary);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* ===== Flow Mode ===== */
+.river-canvas.flow-mode {
+    overflow: hidden;
+}
+
+.river-flow-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Water background effect */
+.river-water-background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--interactive-accent) 5%, var(--river-bg-primary)) 0%,
+        color-mix(in srgb, var(--interactive-accent) 8%, var(--river-bg-primary)) 50%,
+        color-mix(in srgb, var(--interactive-accent) 5%, var(--river-bg-primary)) 100%
+    );
+    overflow: hidden;
+    /* Promote to own layer for isolation */
+    transform: translateZ(0);
+    contain: strict;
+}
+
+.river-wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    left: -50%;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 50px,
+        color-mix(in srgb, var(--interactive-accent) 3%, transparent) 50px,
+        color-mix(in srgb, var(--interactive-accent) 3%, transparent) 100px
+    );
+    animation: river-wave-flow 20s linear infinite;
+    opacity: 0.5;
+    /* GPU-accelerated */
+    will-change: transform;
+    backface-visibility: hidden;
+    contain: strict;
+}
+
+.river-wave.wave-1 { animation-duration: 25s; top: 0%; }
+.river-wave.wave-2 { animation-duration: 30s; top: 20%; animation-delay: -5s; }
+.river-wave.wave-3 { animation-duration: 22s; top: 40%; animation-delay: -10s; }
+.river-wave.wave-4 { animation-duration: 28s; top: 60%; animation-delay: -15s; }
+.river-wave.wave-5 { animation-duration: 24s; top: 80%; animation-delay: -8s; }
+
+@keyframes river-wave-flow {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-25%, 10px, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Floating debris/leaves */
+.river-debris {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    /* Reduce composite layers - single layer for all leaves */
+    contain: strict;
+    transform: translateZ(0);
+}
+
+.river-floating-leaf {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: color-mix(in srgb, var(--interactive-accent) 40%, transparent);
+    border-radius: 50% 0 50% 0;
+    animation: river-leaf-float linear infinite;
+    opacity: 0.4;
+    /* GPU-accelerated */
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    contain: strict;
+}
+
+@keyframes river-leaf-float {
+    0% {
+        transform: translate3d(0, -50px, 0) rotate(45deg);
+        opacity: 0;
+    }
+    5% {
+        opacity: 0.4;
+    }
+    95% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate3d(30px, calc(100vh + 50px), 0) rotate(405deg);
+        opacity: 0;
+    }
+}
+
+/* Flow cards container */
+.river-flow-cards {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    /* Optimize layer promotion */
+    transform: translateZ(0);
+    contain: layout style;
+}
+
+/* Flow card animation - Optimized for performance */
+.river-note-card.flow-card {
+    position: absolute;
+    /* Animation handled in JS for winding path */
+    will-change: transform;
+    z-index: 10;
+    transition: box-shadow 0.2s ease, opacity 0.2s ease; /* Exclude transform from transition to avoid jitter */
+    
+    /* Performance optimizations */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    contain: layout style paint; /* Isolate rendering */
+}
+
+.river-note-card.flow-card:hover {
+    z-index: 100;
+    /* Scale effect handled in JS or via transition if compatible */
+    box-shadow: var(--river-shadow-lifted), 0 0 30px color-mix(in srgb, var(--card-accent) 30%, transparent);
+}
+
+@keyframes river-card-flow {
+    0% {
+        top: var(--initial-y, -200px);
+    }
+    100% {
+        top: calc(100vh + 300px);
+    }
+}
+
+@keyframes river-card-bob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(var(--bob-amount, 5px));
+    }
+}
+
+@keyframes river-card-sway {
+    0%, 100% {
+        margin-left: 0;
+    }
+    25% {
+        margin-left: var(--sway-amount, 10px);
+    }
+    75% {
+        margin-left: calc(var(--sway-amount, 10px) * -1);
+    }
+}
+
+@keyframes river-card-rotate {
+    0%, 100% {
+        rotate: 0deg;
+    }
+    25% {
+        rotate: var(--rotate-amount, 1deg);
+    }
+    75% {
+        rotate: calc(var(--rotate-amount, 1deg) * -1);
+    }
+}
+
+/* Paused state */
+.river-flow-container.flow-paused .river-note-card.flow-card {
+    animation-play-state: paused;
+}
+
+.river-flow-container.flow-paused .river-wave,
+.river-flow-container.flow-paused .river-floating-leaf {
+    animation-play-state: paused;
+}
+
+/* Flow controls */
+.river-flow-controls {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--river-bg-primary);
+    border: 1px solid var(--river-border);
+    border-radius: 20px;
+    box-shadow: var(--river-shadow-lifted);
+    z-index: 1000;
+}
+
+.river-flow-control-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.river-flow-control-btn:hover {
+    background: var(--river-bg-secondary);
+}
+
+.river-flow-speed-label {
+    font-size: 12px;
+    color: var(--river-text-faint);
+    text-transform: capitalize;
+}
+
+/* Ripple effects */
+.river-ripples {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.river-ripple {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--river-accent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: river-ripple-expand 2s ease-out forwards;
+    opacity: 0.6;
+}
+
+@keyframes river-ripple-expand {
+    0% {
+        width: 10px;
+        height: 10px;
+        opacity: 0.6;
+    }
+    100% {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+    }
+}
+
+/* View mode button */
+.river-viewmode-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--river-border);
+    border-radius: 16px;
+    background: var(--river-bg-primary);
+    color: var(--river-text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all var(--river-transition-fast) var(--river-ease-smooth);
+    white-space: nowrap;
+}
+
+.river-viewmode-btn:hover {
+    background: var(--river-bg-secondary);
+    border-color: var(--river-accent);
+    color: var(--river-text-primary);
+}
+
+.river-viewmode-btn.active {
+    background: linear-gradient(135deg, var(--river-accent), color-mix(in srgb, var(--river-accent) 70%, #000));
+    border-color: var(--river-accent);
+    color: white;
+}
+
+/* ===== Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+    .river-note-card,
+    .river-stream-background,
+    .river-filter-btn,
+    .river-week-btn,
+    .river-review-btn,
+    .river-cluster-btn,
+    .river-connect-btn,
+    .river-search-input,
+    .river-card-actions,
+    .river-connection {
+        animation: none;
+        transition: none;
+    }
+    
+    .river-stream-background::before {
+        animation: none;
+    }
+}
+
+/* Focus states for keyboard navigation */
+.river-note-card:focus-visible,
+.river-filter-btn:focus-visible,
+.river-week-btn:focus-visible,
+.river-review-btn:focus-visible,
+.river-action-btn:focus-visible {
+    outline: 2px solid var(--river-accent);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .river-note-card {
+        border-width: 2px;
+    }
+    
+    .river-note-card::before {
+        width: 6px;
+    }
+    
+    .river-stream-background {
+        border: 2px solid var(--stream-color);
+    }
+}
